@@ -4,6 +4,7 @@
 
 ![Android](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Language-Kotlin-7F52FF?logo=kotlin&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Backend-Firebase-FFCA28?logo=firebase&logoColor=black)
 ![Min SDK](https://img.shields.io/badge/Min%20SDK-23-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
@@ -16,9 +17,11 @@ NoteLab is an Android app that helps students quickly access Notes, Practicals, 
 
 ## About NoteLab
 
-NoteLab is built for college students who need a clean and fast way to browse study materials by subject and year. The app uses Firebase as a backend and provides a modern interface with animations, theme switching, and in-app PDF viewing.
+NoteLab is built for college students who need a clean and fast way to browse study materials by subject and year. The app combines Firebase services with a custom Python FastAPI backend to provide a scalable and structured system for managing study resources.
 
-Main goal: reduce time spent searching files and make study content available in a structured format.
+The application offers a modern UI, fast navigation, in-app PDF viewing, offline downloads, and real-time content updates.
+
+## Main goal: reduce time spent searching files and make study content available in a structured format.
 
 ## Core Features
 
