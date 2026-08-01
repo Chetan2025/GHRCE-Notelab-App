@@ -1,0 +1,179 @@
+In-App PDF Viewer Documentation
+Objective
+
+The objective of this module is to allow users to open PDF notes directly inside the application without redirecting them to external applications such as Google Drive or a web browser. This provides a smoother user experience and keeps the user within the application.
+
+PDF Viewing Workflow
+
+The PDF opening process follows these steps:
+
+User Clicks File
+        │
+        ▼
+Loading Dialog Appears
+        │
+        ▼
+Retrofit Downloads PDF
+        │
+        ▼
+PDF Saved in Cache Directory
+        │
+        ▼
+PdfViewerActivity Opens
+        │
+        ▼
+PDF Rendered Inside App
+Technologies Used
+Retrofit
+
+Purpose
+
+Downloads the PDF file from the server using the provided download URL.
+
+Reason for using Retrofit
+
+Easy REST API integration
+Coroutine support
+Efficient file streaming
+Simple error handling
+
+Example:
+
+@Streaming
+@GET
+suspend fun downloadPdf(
+    @Url fileUrl: String
+): ResponseBody
+ResponseBody
+
+Purpose
+
+Stores the downloaded PDF stream received from Retrofit.
+
+The PDF is received as a stream instead of loading the entire file into memory.
+
+PdfDownloader Utility
+
+Purpose
+
+Converts the downloaded stream into a temporary PDF file.
+
+Responsibilities:
+
+Creates cache folder
+Saves PDF
+Returns File object
+
+Example flow:
+
+ResponseBody
+      ↓
+InputStream
+      ↓
+Cache File
+      ↓
+Return File
+Cache Directory
+
+PDF files are stored inside
+
+cache/
+    pdf/
+        filename.pdf
+
+Reason:
+
+Temporary storage
+Faster loading
+Automatically removable
+No unnecessary storage usage
+
+The application does not permanently store downloaded PDFs.
+
+Android PDF Viewer Library
+
+Library used:
+
+com.github.mhiew:android-pdf-viewer:3.2.0-beta.3
+
+Although the dependency is provided by mhiew, it exposes the same API as the original Barteksc PDF Viewer.
+
+Import used:
+
+import com.github.barteksc.pdfviewer.PDFView
+
+Reason for selecting this library:
+
+Supports Android API 23+
+In-app PDF rendering
+Zoom support
+Swipe navigation
+Offline viewing from local files
+No need to open external applications
+PDF Rendering
+
+After downloading the PDF, it is opened using
+
+pdfView
+    .fromFile(pdfFile)
+    .enableSwipe(true)
+    .enableDoubletap(true)
+    .spacing(10)
+    .load()
+
+Functions used:
+
+Function	Purpose
+fromFile()	Opens local cached PDF
+enableSwipe()	Enables page scrolling
+enableDoubletap()	Enables zoom on double tap
+spacing()	Adds spacing between pages
+load()	Starts rendering PDF
+Activity Flow
+FileActivity
+      │
+      ▼
+Download PDF
+      │
+      ▼
+Save in Cache
+      │
+      ▼
+Intent
+      │
+      ▼
+PdfViewerActivity
+      │
+      ▼
+Display PDF
+Advantages
+No browser redirection
+No Google Drive interface
+Faster PDF loading
+Offline viewing after download
+Better user experience
+Temporary cache storage
+Minimal storage usage
+Limitations
+PDF is stored only in cache.
+Cache may be cleared by the Android system.
+Large PDFs may take longer to download.
+Password-protected PDFs are not supported.
+Future Improvements
+
+Possible future enhancements include:
+
+Download button for offline access
+Bookmark pages
+Search text within PDF
+Night mode
+Recent documents history
+Page thumbnails
+Highlight and annotation support
+Last viewed page restoration
+Dependencies Used
+implementation("com.squareup.retrofit2:retrofit:2.9.0")
+implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+
+implementation("com.github.mhiew:android-pdf-viewer:3.2.0-beta.3")

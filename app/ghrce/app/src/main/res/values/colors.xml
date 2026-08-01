@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="primary">#534AB7</color>
+    <color name="card_background">#FFFFFFFF</color>
+    <color name="premium_bar_start">#7F77DD</color>
+    <color name="premium_bar_end">#534AB7</color>
+    <color name="premium_bar_stroke">#AFA9EC</color>
+    <color name="page_background">#DDEAF8</color>
+    <color name="primary_deep">#26215C</color>
+    <color name="primary_main">#534AB7</color>
+    <color name="primary_soft">#7F77DD</color>
+    <color name="mint">#1ABC9C</color>
+    <color name="mint_soft">#E9F7F5</color>
+    <color name="danger">#993C1D</color>
+    <color name="danger_soft">#FAECE7</color>
+</resources>

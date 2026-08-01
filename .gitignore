@@ -1,0 +1,17 @@
+# Python
+venv/
+.env
+__pycache__/
+*.pyc
+
+# Android Studio
+.idea/
+.kotlin/
+.gradle/
+local.properties
+
+# VS Code
+.vscode/
+
+# Build folders
+build/

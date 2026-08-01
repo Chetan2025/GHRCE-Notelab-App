@@ -1,0 +1,16 @@
+ye hai flow for the when the user click on the file pdf 
+Click File Card
+      ↓
+Loading Dialog
+      ↓
+PDF cache me hai?
+      ↓
+YES ───────► Open PDF
+      │
+NO
+      ↓
+Retrofit Download
+      ↓
+cacheDir/pdf/
+      ↓
+Open PDF
