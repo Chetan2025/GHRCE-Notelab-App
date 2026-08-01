@@ -4,7 +4,7 @@
 
 ![Android](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Language-Kotlin-7F52FF?logo=kotlin&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![Python Backend](https://img.shields.io/badge/Python%20Backend-FastAPI%20%7C%20Python%203.11-009688?logo=fastapi&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Backend-Firebase-FFCA28?logo=firebase&logoColor=black)
 ![Min SDK](https://img.shields.io/badge/Min%20SDK-23-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
